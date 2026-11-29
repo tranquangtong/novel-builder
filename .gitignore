@@ -19,4 +19,5 @@ coverage/
 pages-redirect/
 
 # Thư mục nháp của lệnh /drafting (agent novel-writer / novel-qc)
-.drafts/
+# .drafts/
+# tớ cần work trên cả máy windows và mac nên tớ sẽ cần commit cả thư mục nháp này lên git để đồng bộ giữa các máy, nhưng tớ sẽ bỏ qua nó khi deploy lên server
