@@ -47,3 +47,7 @@
    (QC 1 → fix → QC 2 → fix → lead self-check → report). A teammate may be the writer or a QC
    round, but the lead owns the round count and the final check.
 4. Only the lead sends proposals to the site (nb.py) and reports to the author.
+
+## Collaboration
+- **Testing scope** — Teammates test only the parts related to their changed files in the same turn. Skip unrelated tests and full-suite runs. Before merging, the lead only smoke-tests syntax and touched tests. This saves time and tokens.
+- **Watching progress** — `<project root>/live.md` is the live newest-first log (`~/.ai-bridge/bin/ai-bridge ps` for one line). Git excludes it, and only `collab-clean` clears it; no watchers/subagents/terminals.
