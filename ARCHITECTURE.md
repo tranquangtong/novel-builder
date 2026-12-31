@@ -1,4 +1,4 @@
-<!-- architecture: 3fdba3a826a6f93919dc656341cb44bb3c97040d -->
+<!-- architecture: 74428358342143fdb84995296e02e6d9ccddfea1 -->
 # Novel Builder: architecture
 
 A private writing studio for long serial novels (UI text is Vietnamese). It is a Next.js static export plus a Cloudflare Worker that stores manuscripts in R2 and D1. The same frontend can also run without the Worker, against a private GitHub repo or a demo store in the browser.
@@ -72,12 +72,12 @@ Things that are easy to miss:
 | `tests/` | Unit and E2E tests, with fakes in `tests/support/` |
 | `scripts/` | Static server, Pages redirect, manuscript maintenance |
 | `templates/manuscript/AGENTS.md` | Rules for agents working on a manuscript |
-| `.claude/` | Agents, `/drafting` command, `nb.py`, canon checklist |
+| `.claude/` | Agents, `/drafting` command, `nb.py`, canon checklist, prose style guide (`novel/van-phong.md`) |
 | `stories/the-last-miracle/art/` | Character, scene and poster art, LoRA dataset, prompts and logs; not part of the web build |
 | `docs/` | Setup (Cloudflare, Firebase), deployment, schema, verification |
 | `.github/workflows/pages.yml` | CI and deploy |
 | `wrangler.jsonc`, `next.config.ts` | Worker bindings; static export settings |
-| `collab.md`, `CLAUDE.md` | Rules for agents working in this repo |
+| `CLAUDE.md`, `AGENTS.md` | Rules for agents working in this repo; `AGENTS.md` points other agents to `CLAUDE.md` |
 
 ### `src/app/` — pages
 
