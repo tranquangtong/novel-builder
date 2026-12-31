@@ -90,7 +90,8 @@ Points that are easy to miss:
 | `tests/e2e-cloud/` | Playwright on a local Worker |
 | `tests/support/` | Fake Cloudflare and GitHub backends |
 | `templates/manuscript/AGENTS.md` | Rules for manuscript agents. `src/lib/domain/agents-md.ts` holds an identical copy, enforced by a unit test |
-| `.claude/` | Novel agents (`agents/`), `/drafting` (`commands/`), API CLI and canon checklist (`novel/`) |
+| `.claude/` | Novel agents (`agents/`), `/drafting` (`commands/`), API CLI, canon checklist and prose style guide (`novel/`) |
+| `CLAUDE.md`, `AGENTS.md`, `collab.md` | Rules for agents working in this repo: main rules, pointer for other agents, multi-agent setup |
 | `.drafts/` | Working drafts for novel content; tracked in git to sync between machines |
 | `stories/` | Reference and generated art per novel; images use Git LFS (`.gitattributes`) |
 | `docs/` | Setup, schema, deployment and verification docs (Vietnamese) |

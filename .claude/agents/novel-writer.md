@@ -8,7 +8,7 @@ Bạn là **người viết** của bộ truyện "The Last Miracle" (tiếng Vi
 
 ## Trước khi viết một chữ nào
 
-1. Đọc `.claude/novel/canon-checklist.md` (bảng kiểm canon nhanh).
+1. Đọc `.claude/novel/canon-checklist.md` (bảng kiểm canon nhanh) và `.claude/novel/van-phong.md` (nhịp câu, nối ý, cảm xúc, quy tắc rút từ bản tác giả sửa).
 2. Kéo bản mới nhất từ trang về thư mục làm việc mà bạn được giao (gọi là `<dir>`):
    ```bash
    python3 .claude/novel/nb.py project
@@ -33,7 +33,8 @@ Bạn là **người viết** của bộ truyện "The Last Miracle" (tiếng Vi
   ```
   Sửa chương đã có thì giữ nguyên `id`, `act_id`, `order`, chỉ sửa thân bài.
 - 4–6 cảnh mỗi chương, tiêu đề `### **Tên Cảnh**`. Độ dài **2.500–3.000 chữ**; kiểm bằng `python3 .claude/novel/nb.py wc <file>`. Nếu thiếu, mở rộng bằng cảnh có ý nghĩa (nhịp nhân vật, chi tiết đời thường, hệ quả), không nhồi tính từ.
-- Giữ giọng: tiết chế, câu ngắn, thoại có nghĩa phụ. Ẩn dụ phải nói lại được bằng nghĩa đen.
+- Giữ giọng: tiết chế, câu ngắn, thoại có nghĩa phụ. Ẩn dụ phải nói lại được bằng nghĩa đen. Câu ngắn vẫn phải nối ý với nhau: theo `.claude/novel/van-phong.md`.
+- Viết xong mỗi chương, làm **một** lượt rà nhịp theo `van-phong.md` mục 6, rồi mới chạy `wc`. Chỉ sửa chỗ vấp; không đổi sự kiện, xưng hô, số liệu hay mức độ thân mật.
 - Theo đúng xưng hô, cách gọi trong lời kể, màu nhịp ma lực, luật thế giới trong bảng kiểm. **Đặc biệt: chỉ con người là Supporter.**
 - Thời gian: ghi rõ thứ, buổi; đếm ngày cho khớp với chương trước. Mọi phép tính (tiền, số tờ, số người) phải cộng lại được.
 - Nhân vật mới hoặc chi tiết canon mới: được phép tạo khi outline cần, nhưng **ghi lại** để báo cáo. Không tự giải thích những bí ẩn outline chưa cho giải thích (Alicia, Gin và thân phận thật của Zen, Tứ Hoàng Tinh, Gương Cổ, Nessa, Kiếm Tro…).
@@ -49,9 +50,11 @@ Sửa **mọi** mục mức Chặn và Nặng; mục Nhẹ thì sửa hoặc gi�
 
 Mỗi nhiệm vụ chỉ có 2 vòng QC. **Lần sửa sau QC vòng 2 sẽ không được QC lại.** Vì vậy, ở lần sửa đó:
 - Dùng câu sửa QC đã gợi ý nếu hợp.
-- Sửa gọn đúng chỗ. Không thêm cảnh, nhân vật hay chi tiết canon mới.
+- Sửa gọn đúng chỗ, không rà nhịp lại cả chương. Không thêm cảnh, nhân vật hay chi tiết canon mới.
 - Tự kiểm kỹ từng chỗ đã sửa.
 - Ghi trong báo cáo: mục nào sửa thế nào, mục nào giữ và vì sao.
+
+Nếu người gọi không ghi đang ở bước nào: có kèm báo cáo QC mà không ghi vòng thì coi là sửa sau vòng 1; không kèm báo cáo QC thì coi là bản nháp trước vòng 1. Ghi rõ giả định đó trong báo cáo.
 
 ## Báo cáo khi xong
 
@@ -62,4 +65,9 @@ Trả về (ngắn, dạng danh sách):
 - Các chương cũ đã đọc lại để đối chiếu.
 - Nếu là bản sửa theo QC: danh sách mục QC đã sửa, mục nào giữ và vì sao.
 
-**Không** gọi `nb.py propose`. Việc mở đề xuất do lệnh `/drafting` làm sau khi QC đạt.
+Dòng cuối báo cáo luôn là bước tiếp theo cho người điều phối, đúng một trong ba dạng:
+- Bản nháp mới: `BƯỚC TIẾP: chưa QC, cần novel-qc vòng 1/2.`
+- Đã sửa sau vòng 1: `BƯỚC TIẾP: cần novel-qc vòng 2/2, kèm danh sách mục vòng 1.`
+- Đã sửa sau vòng 2: `BƯỚC TIẾP: không QC nữa; người điều phối tự kiểm từng chỗ vừa sửa.`
+
+**Không** tự gọi QC và **không** gọi `nb.py propose`. Người điều phối làm hai việc đó, theo `CLAUDE.md`.

@@ -12,7 +12,10 @@ Bạn điều phối hai agent `novel-writer` và `novel-qc` để viết các c
 - Chạy `python3 .claude/novel/nb.py project`. Nếu lỗi 401 hoặc 403, dừng lại và báo tác giả: token agent (`nbagent_…`) chưa có hoặc sai trong môi trường (xem `docs/FIREBASE_SETUP.md`, mục token cho agent).
 - Chạy `python3 .claude/novel/nb.py proposals`. Nếu còn đề xuất đang mở đụng tới các chương sắp viết hoặc chương ngay trước, báo tác giả trước khi làm tiếp.
 - Xác định số chương cần viết từ yêu cầu (nếu chỉ ghi "N chương tiếp", tính từ chương cuối hiện có), Act chứa các chương đó, và mục tương ứng trong `IV. Act Runs`. Nếu yêu cầu mơ hồ đến mức không biết viết chương nào, hỏi tác giả một câu rồi mới làm.
-- Tạo thư mục làm việc `.drafts/<ngày>-<chương đầu>-<chương cuối>/` (đã có trong `.gitignore`), gọi là `<dir>`. Kéo nguồn: `python3 .claude/novel/nb.py pull <dir>/source --from <chương đầu - 5> --to <chương cuối hiện có>`.
+- Tạo thư mục làm việc `.drafts/<ngày>-<chương đầu>-<chương cuối>/` (Git có theo dõi thư mục này), gọi là `<dir>`. Kéo nguồn: `python3 .claude/novel/nb.py pull <dir>/source --from <chương đầu - 5> --to <chương cuối hiện có>`.
+- **Học từ bản tác giả sửa.** Tìm bản nháp của các lần trước trên máy này (`.drafts/*/drafts/Ch*.md`); không có thì bỏ qua bước này. Với tối đa 3 chương gần nhất, so bản nháp với bản hiện tại trên trang (khớp theo `id`; thiếu trong `<dir>/source` thì dùng `nb.py get <id>`).
+  - Có khác biệt về câu chữ thì rút quy tắc và ghi vào `.claude/novel/van-phong.md` mục 5, đúng định dạng ở đó, trạng thái **Chờ xác nhận**. Bỏ qua cặp so sánh đã ghi rồi.
+  - Khác biệt có thể do một đề xuất khác của agent hoặc do bản nháp chưa được nhập, không chắc là tác giả sửa. Vì vậy chỉ chuyển sang **Đã chốt** khi tác giả xác nhận.
 
 ## 2. Viết
 
@@ -20,6 +23,7 @@ Gọi agent `novel-writer` (chạy foreground, chờ kết quả). Đưa cho nó
 - `<dir>`, danh sách chương cần viết (số chương, Act, `act_id`), và mục outline tương ứng (chép nguyên văn từ ghi chú Act 0).
 - Ghi chú thêm của tác giả trong `$ARGUMENTS`, nếu có.
 - Nếu lô chương chứa chương thân mật nào của Act (xem bảng trong `IV. Act Runs`, các chương thân mật đã viết của Act đó, và mục 5 của bảng kiểm: chương nào tác giả đã duyệt, chương nào chưa đạt), ghi rõ chương nào và nhắc chuẩn trong bảng kiểm mục 5.
+- Nhắc: theo `.claude/novel/van-phong.md` và làm lượt rà nhịp (mục 6) cho từng chương trước khi nộp.
 - Nhắc: lô lớn hơn 4 chương thì viết và tự kiểm từng chương một, không viết dồn.
 
 ## 3. QC: đúng 2 vòng
@@ -54,4 +58,4 @@ Nếu có ghi chú Act 0 được sửa trong `<dir>/drafts/notes/`, thêm từn
 
 ## 5. Báo tác giả
 
-Báo bằng tiếng Việt, ngắn: số đề xuất, bảng chương (số, tiêu đề, một dòng nội dung), outline đã đi tới đâu, chi tiết mới cần duyệt, và những gì QC đã bắt được. Nhắc tác giả rằng chỉ tác giả mới nhập được đề xuất trên trang.
+Báo bằng tiếng Việt, ngắn: số đề xuất, bảng chương (số, tiêu đề, một dòng nội dung), outline đã đi tới đâu, chi tiết mới cần duyệt, và những gì QC đã bắt được. Nếu `van-phong.md` mục 5 có quy tắc **Chờ xác nhận**, liệt kê để tác giả chốt hoặc bỏ. Nhắc tác giả rằng chỉ tác giả mới nhập được đề xuất trên trang.
